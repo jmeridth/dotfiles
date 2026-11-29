@@ -13,6 +13,7 @@ MARKETPLACES=(
   "jmeridth/skills"
   "ayghri/i-have-adhd"
   "anthropics/claude-plugins-community"
+  "anthropics/claude-plugins-official"
 )
 
 PLUGINS=(
