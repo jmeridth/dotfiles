@@ -1,7 +1,7 @@
 [user]
   name = jmeridth
   email = jmeridth@gmail.com
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMqx3i3GOjjPQAOf4VXQewDvd+I1Woycv6+XW1AlHycG
+  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHG9zSYvVfJ2WnxQXk7THIkh6ervGBYEbyEAKUaTK9Ot
 [github]
   user = jmeridth
 [color]
