@@ -40,8 +40,12 @@ else
 fi
 echo ""
 
-# Install Claude Code marketplaces and plugins
-"$SCRIPT_DIR/scripts/install-claude-plugins.sh"
+# Install Claude Code marketplaces and plugins (skipped with no-link, since it writes to ~/.claude)
+if [[ "$NO_LINK" == true ]]; then
+  echo "Skipping Claude Code plugin install (no-link) ..."
+else
+  "$SCRIPT_DIR/scripts/install-claude-plugins.sh"
+fi
 echo ""
 
 echo "=== Setup complete ==="
