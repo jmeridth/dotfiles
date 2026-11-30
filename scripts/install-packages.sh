@@ -55,18 +55,29 @@ elif [[ "$IS_DEBIAN" == true ]]; then
   fi
 
   # Add the 1Password apt repository if needed (1password-cli isn't in Ubuntu's repos)
-  if [ ! -f /etc/apt/sources.list.d/1password.list ]; then
+  # Match on the URL so a repo already defined under another file name is left alone
+  if ! grep -rqs "downloads.1password.com" /etc/apt/sources.list /etc/apt/sources.list.d/; then
     echo "Adding 1Password apt repository ..."
+    OP_KEY_FPR="3FEF9748469ADBE15DA7CA80AC2D62742012EA22"
+    OP_KEY_ID="AC2D62742012EA22"
+    OP_KEY_TMP="$(mktemp)"
+    OP_POL_TMP="$(mktemp)"
     ARCH="$(dpkg --print-architecture)"
-    curl -sS https://downloads.1password.com/linux/keys/1password.asc |
-      sudo gpg --dearmor --batch --yes --output /usr/share/keyrings/1password-archive-keyring.gpg
+    curl -fsSL https://downloads.1password.com/linux/keys/1password.asc -o "$OP_KEY_TMP"
+    curl -fsSL https://downloads.1password.com/linux/debian/debsig/1password.pol -o "$OP_POL_TMP"
+    if ! gpg --show-keys --with-colons "$OP_KEY_TMP" | grep -q "^fpr:::::::::$OP_KEY_FPR:"; then
+      echo "1Password apt key fingerprint mismatch. Aborting." >&2
+      rm -f "$OP_KEY_TMP" "$OP_POL_TMP"
+      exit 1
+    fi
+    sudo gpg --dearmor --batch --yes --output /usr/share/keyrings/1password-archive-keyring.gpg "$OP_KEY_TMP"
+    sudo mkdir -p "/etc/debsig/policies/$OP_KEY_ID" "/usr/share/debsig/keyrings/$OP_KEY_ID"
+    sudo install -m 0644 "$OP_POL_TMP" "/etc/debsig/policies/$OP_KEY_ID/1password.pol"
+    sudo gpg --dearmor --batch --yes --output "/usr/share/debsig/keyrings/$OP_KEY_ID/debsig.gpg" "$OP_KEY_TMP"
+    rm -f "$OP_KEY_TMP" "$OP_POL_TMP"
+    # Write the source last so a failed run retries the whole block
     echo "deb [arch=$ARCH signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/$ARCH stable main" |
       sudo tee /etc/apt/sources.list.d/1password.list >/dev/null
-    sudo mkdir -p /etc/debsig/policies/AC2D62742012EA22/ /usr/share/debsig/keyrings/AC2D62742012EA22
-    curl -sS https://downloads.1password.com/linux/debian/debsig/1password.pol |
-      sudo tee /etc/debsig/policies/AC2D62742012EA22/1password.pol >/dev/null
-    curl -sS https://downloads.1password.com/linux/keys/1password.asc |
-      sudo gpg --dearmor --batch --yes --output /usr/share/debsig/keyrings/AC2D62742012EA22/debsig.gpg
   fi
 
   # Docker Engine from Docker's apt repo. Ubuntu derivatives set UBUNTU_CODENAME.

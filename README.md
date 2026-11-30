@@ -18,6 +18,10 @@ This will:
 - Install oh-my-zsh
 - Install Claude Code marketplaces and plugins (skipped if `claude` is not installed)
 
+The linked `~/.gitconfig` rewrites `https://github.com/` URLs to SSH, so setup
+needs a GitHub SSH key on the machine. Without one, the GitHub clones setup
+runs (Homebrew, oh-my-zsh, TPM) fail.
+
 On Ubuntu, setup maps caps lock to escape and sets ctrl+tab to switch terminal
 tabs. To leave your key mappings alone, run:
 
