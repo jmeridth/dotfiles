@@ -29,6 +29,15 @@ tabs. To leave your key mappings alone, run:
 ./setup ubuntu-no-key-update
 ```
 
+To skip linking dotfiles into your home directory, run the command below. It
+also skips the Claude Code plugin install, since that writes to `~/.claude`.
+
+```bash
+./setup no-link
+```
+
+Options can be combined, for example `./setup ubuntu-no-key-update no-link`.
+
 ## Claude Code skills
 
 My Claude Code skills no longer live here. They moved to their own marketplace
