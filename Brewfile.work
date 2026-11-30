@@ -1,4 +1,4 @@
-brew 'chainguard-dev/tap/chainctl', trusted: true
+cask 'chainguard-dev/tap/chainctl', trusted: true
 brew 'glab'
 brew 'jfrog-cli'
 cask 'azure-cli'
